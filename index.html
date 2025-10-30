@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHILA</title>
+  <link rel="icon" type="image/x-icon" href="/aaa.jpg">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    
+    /* Fade + Slide Up Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animate-fade-in-delay {
+      animation: fadeInUp 1.2s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    .animate-fade-in-delay-2 {
+      animation: fadeInUp 1.4s ease-out forwards;
+      animation-delay: 0.6s;
+    }
+
+    .animate-fade-in-delay-3 {
+      animation: fadeInUp 1.6s ease-out forwards;
+      animation-delay: 0.9s;
+    }
+
+    @keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink {
+  50% { border-color: transparent }
+}
+.typing-animation {
+  border-right: 4px solid #575757;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: typing 2.5s steps(6), blink 0.7s step-end infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 1.5s ease forwards; }
+.animate-fade-in-delay { animation: fadeIn 1.5s ease forwards 0.5s; }
+
+/* Floating Particles */
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); opacity: 0.5; }
+  50% { transform: translateY(-15px); opacity: 1; }
+}
+  </style>
+</head>
+
+<body class="">
+ <nav class="bg-black text-gray-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      
+      <!-- Logo / Brand -->
+      <div class="flex-shrink-0 text-white text-2xl font-bold">
+        Athila
+      </div>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex list-none gap-8 text-xl">
+        <li class="hover:text-white"><a href="#">Home</a></li>
+        <li class="hover:text-white"><a href="#about">About</a></li>
+        <li class="hover:text-white"><a href="#skills">Skills</a></li>
+        <li class="hover:text-white"><a href="#projects">Project</a></li>
+        <li class="hover:text-white"><a href="#education">Education</a></li>
+        <li class="hover:text-white"><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Mobile Hamburger -->
+      <div class="md:hidden">
+        <button id="menu-btn" class="text-gray-400 hover:text-white focus:outline-none focus:text-white">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden bg-black text-gray-400">
+    <ul class="flex flex-col gap-4 p-4 text-lg">
+      <li class="hover:text-white"><a href="#">Home</a></li>
+      <li class="hover:text-white"><a href="#about">About</a></li>
+      <li class="hover:text-white"><a href="#skills">Skills</a></li>
+      <li class="hover:text-white"><a href="#projects">Project</a></li>
+      <li class="hover:text-white"><a href="#education">Education</a></li>
+      <li class="hover:text-white"><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+
+  <!-- --------------------start: hero section----------------------- -->
+<section class="relative bg-neutral-950 text-white min-h-screen flex flex-col-reverse md:flex-row items-center justify-center 
+         px-6 md:px-12 py-16 gap-10 overflow-hidden">
+
+  <!-- Decorative Glow -->
+  <div class="absolute -top-20 -right-20 w-96 h-96 bg-gray-600/30 rounded-2xl blur-3xl animate-pulse"></div>
+  <div class="absolute bottom-10 left-20 w-64 h-64 bg-gray-600/30 rounded-xl blur-3xl animate-pulse"></div>
+
+  <!-- Floating Particles -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="particle top-1/4 left-1/3"></div>
+    <div class="particle top-2/3 right-1/4"></div>
+    <div class="particle bottom-1/4 left-1/2"></div>
+  </div>
+
+  <!-- Text Section -->
+  <div class="flex-1 text-center md:text-left space-y-5 md:ml-10 z-10">
+    <h3 class="text-2xl sm:text-3xl font-light text-gray-500 animate-fade-in">
+      Hi, I’m
+    </h3>
+
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight">
+      Athila
+    </h1>
+
+    <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto md:mx-0 animate-fade-in-delay">
+      A web developer passionate about turning ideas into interactive experiences.  
+      I focus on creating fast, elegant, and accessible digital solutions.
+    </p>
+
+    <div class="flex justify-center md:justify-start space-x-5 mt-6">
+      <!-- GitHub -->
+      <a href="https://github.com/adhilah" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition">
+        <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+             alt="GitHub logo" class="w-9 h-9 rounded-full">
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/aadhilahussainar" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition">
+        <img src="./instagram.png" alt="Instagram" class="w-9 h-9 rounded-full">
+      </a>
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/athilauv/" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition">
+        <img src="./linkedin-logo.png" alt="LinkedIn" class="w-9 h-9 rounded-full">
+      </a>
+    </div>
+
+    <div class="pt-6">
+      <a href="#projects"
+         class="inline-block bg-gray-500/30 hover:bg-gray-500/30 text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-gray-600/30 transition duration-300">
+        Explore My Work
+      </a>
+    </div>
+  </div>
+
+  <!-- Image Section -->
+  <div class="flex-1 flex justify-center relative mt-10 md:mt-0 z-10 group">
+    <div class="absolute inset-0 bg-gray-500/10 rounded-xl blur-3xl opacity-0 group-hover:opacity-100 transition"></div>
+    <img src="./athila.jpg" alt="Athila" 
+         class="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-xl object-cover shadow-2xl 
+                transform group-hover:scale-105 group-hover:-rotate-1 transition duration-500 cursor-pointer"
+         onclick="openPopup(this.src)">
+  </div>
+
+  <!-- Popup -->
+  <div id="imagePopup"
+       class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="relative p-4">
+      <img id="popupImage" src="" alt="Popup"
+           class="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl transition-transform duration-300">
+      <button onclick="closePopup()" class="absolute top-2 right-2 text-white text-3xl font-bold hover:text-gray-400">&times;</button>
+    </div>
+  </div>
+</section>
+  <!-- --------------------end: hero section----------------------- -->
+
+
+  <!-- ----------------------start:about section--------------------- -->
+  <section id="about" class="bg-white text-black min-h-screen flex justify-center items-center py-20 px-8">
+
+    <!-- Centered Container -->
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16 max-w-5xl">
+
+      <!-- Profile Image -->
+      <div class="flex justify-center md:justify-end">
+        <img src="./aaa.jpg" alt="Athila profile photo"
+          class="w-80 h-80 sm:w-72 sm:h-72 rounded-xl object-cover shadow-lg shadow-indigo-900/40 hover:scale-105 transition-transform duration-300 cursor-pointer">
+      </div>
+
+
+      <!-- About Text -->
+      <div class="text-center md:text-left">
+        <h2 class="text-4xl sm:text-5xl font-bold text-black mb-6">About Me</h2>
+        <p class="text-lg leading-relaxed mb-4">
+          I’m <span class="text-black font-semibold">Athila</span>, a passionate and curious web developer who loves
+          turning ideas into clean, accessible, and responsive web experiences.
+        </p>
+        <p class="text-lg leading-relaxed mb-6">
+          My current toolkit includes <span class="text-black font-semibold">HTML</span>,
+          <span class="text-black font-semibold">CSS</span>,
+          <span class="text-black font-semibold">JavaScript</span>,
+          and <span class="text-black font-semibold">React</span>.
+          I’m always eager to learn new technologies and grow as a developer.
+        </p>
+
+        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+          <span class="bg-gray-600/20 text-gray-400 px-4 py-2 rounded-full text-sm font-medium">Front-End</span>
+          <span class="bg-gray-600/20 text-gray-400 px-4 py-2 rounded-full text-sm font-medium">Bootstrap</span>
+          <span class="bg-gray-600/20 text-gray-400 px-4 py-2 rounded-full text-sm font-medium">tailwindcss</span>
+          <span class="bg-gray-600/20 text-gray-400 px-4 py-2 rounded-full text-sm font-medium">JavaScript</span>
+        </div><br>
+
+        <!-- Resume Button -->
+        <div class="flex flex-col sm:flex-row items-center gap-4"></div>
+        <a href="file:///C:/Users/Athila/Desktop/portfolio/img/AthilaUV_Frontend%20Developer%20_Resume.pdf" target="_blank"
+          class="bg-gray-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-700 transition-colors duration-200">
+          View Resume
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- ----------------------end:about section--------------------- -->
+
+<!-- -----------------------start:skill--------------------------- -->
+ <!-- Skills Section -->
+<section id="skills" class="bg-neutral-900 py-20 px-6 md:px-12">
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Skills</h2>
+
+    <!-- Skill Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-8 text-center">
+      <!-- Skill Item -->
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://www.shareicon.net/data/2048x2048/2016/07/13/606524_html_4096x4096.png" alt="HTML" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">HTML</p>
+      </div>
+
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://images.icon-icons.com/2566/PNG/512/css_icon_153522.png" alt="CSS" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">CSS</p>
+      </div>
+
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Unofficial_JavaScript_logo.svg" alt="JavaScript" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">JavaScript</p>
+      </div>
+
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://www.svgrepo.com/show/333609/tailwind-css.svg" alt="Tailwind CSS" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">Tailwind CSS</p>
+      </div>
+
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/common-actions/flutter-kyxrloapflaz46dwm7rx.png/flutter-cbz1h7xcdno4o6nhg3bjz3.png?_a=DATAg1AAZAA0" alt="Flutter" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">Flutter</p>
+      </div>
+
+      <div class="bg-neutral-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968544.png" alt="Python" class="w-12 h-12 mx-auto mb-3">
+        <p class="text-gray-300 font-medium">Python</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- -----------------------end:skill----------------------------- -->
+
+ <!-- ---------------------start:project section----------------------- -->
+<section id="projects" class="bg-white text-black py-20 px-8 md:px-16 lg:px-32 flex flex-col items-center">
+  <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12">My Projects</h2>
+
+  <!-- Projects Grid -->
+  <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3 w-full max-w-7xl">
+
+    <!-- Project Card 1 -->
+    <div
+      class="bg-gray-300 rounded-xl overflow-hidden shadow-lg relative transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl shadow-gray-500 focus-within:scale-105 focus-within:shadow-2xl outline-none"
+      tabindex="0">
+
+      <div class="relative w-full overflow-hidden rounded-xl">
+        <img src="./admin_home.png" alt="Gym Registry Screenshot"
+          class="w-full h-auto max-h-[300px] object-contain transition-transform duration-300">
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-2xl font-semibold mb-2 text-black">Gym Registry System</h3>
+        <p class="text-gray-900 mb-4">
+          A comprehensive Gym Management system with modules for Admin, Trainer, and Users. Includes a Flutter mobile app
+          for trainees.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-4">
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Admin Module</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Trainer Module</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Flutter App</span>
+        </div>
+
+        <div class="flex gap-4 justify-center">
+          <a href="https://github.com/adhilah/fitcoach" target="_blank"
+            class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-400 transition-colors duration-200">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Card 2 -->
+    <div
+      class="bg-gray-300 rounded-xl overflow-hidden shadow-lg relative transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl shadow-gray-500 focus-within:scale-105 focus-within:shadow-2xl outline-none"
+      tabindex="0">
+
+      <div class="relative w-full overflow-hidden rounded-xl">
+        <img src="./portfolio.jpg" alt="portfolio"
+          class="w-full h-auto max-h-[300px] object-contain transition-transform duration-300">
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-2xl font-semibold mb-2 text-black">Portfolio Website</h3>
+        <p class="text-gray-900 mb-4">
+          A modern personal portfolio built with Tailwind CSS — showcasing my projects, skills, and journey as a web developer.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-4">
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">HTML</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">JavaScript</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Tailwind CSS</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Responsive Design</span>
+        </div>
+
+        <div class="flex gap-4 justify-center">
+          <a href="https://github.com/adhilah/portfolio" target="_blank"
+            class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-400 transition-colors duration-200">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Card 3 -->
+    <div
+      class="bg-gray-300 rounded-xl overflow-hidden shadow-lg relative transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl shadow-gray-500 focus-within:scale-105 focus-within:shadow-2xl outline-none"
+      tabindex="0">
+
+      <div class="relative w-full overflow-hidden rounded-xl">
+        <img src="./clone.jpg" alt="Portfolio Website Screenshot"
+          class="w-full h-auto max-h-[300px] object-contain transition-transform duration-300">
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-2xl font-semibold mb-2 text-black">Trivago Clone</h3>
+        <p class="text-gray-900 mb-4">
+          A responsive travel booking website clone inspired by Trivago. Built using pure HTML, CSS, and JavaScript,
+      this project replicates Trivago’s clean UI design, hotel search layout, and price comparison interface.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-4">
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">HTML</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">CSS</span>
+          <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium">Responsive Design</span>
+        </div>
+
+        <div class="flex gap-4 justify-center">
+          <a href="https://github.com/adhilah/clone-trivago-" target="_blank"
+            class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-400 transition-colors duration-200">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ---------------------end:project section----------------------- -->
+
+
+  <!-- --------------------start:education section-------------------- -->
+<section id="education" class="py-32 bg-neutral-900 relative overflow-hidden">
+  <!-- Decorative Blurs -->
+  <!-- <div class="absolute -top-20 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div> -->
+  <div class="absolute -bottom-20 -right-40 w-96 h-96 bg-gray-800/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-100">Education</h2>
+
+    <!-- Education Card -->
+    <div class="bg-gray-300 p-8 sm:p-10 rounded-2xl shadow-2xl shadow-gray-700 
+                flex flex-col md:flex-row items-center gap-8 transform transition duration-500 
+                hover:scale-105 hover:shadow-3xl">
+
+      <!-- University Image -->
+      <div class="flex-shrink-0 w-28 sm:w-32 md:w-40">
+        <img src="./kannur_uni.jpeg" alt="Kannur University Logo"
+          class="w-full h-auto rounded-xl object-cover shadow-lg">
+      </div>
+
+      <!-- Education Info -->
+      <div class="text-center md:text-left space-y-4">
+        <h3 class="text-2xl font-semibold text-gray-900">Bachelor of Computer Application</h3>
+        <p class="text-gray-600 text-lg">Kannur University, Kerala, India</p>
+        <p class="text-gray-500 text-sm">2022 – 2025</p>
+
+        <ul class="list-disc list-inside mt-4 text-gray-700 space-y-2">
+          <li>Academic Project: Gym Registry System (Flutter mobile app & web admin/trainer modules)</li>
+          <li>Focused on Web Development, Database Management, Data Structures & Algorithms, Object-Oriented Programming, Software Engineering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- --------------------end:education section-------------------- -->
+
+
+
+  <!-- --------------------start:contact section--------------------- -->
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-black text-center mb-12">Contact Me</h2>
+
+    <form id="contactForm" class="space-y-6">
+      <!-- Name -->
+      <div>
+        <label for="name" class="block text-black font-medium mb-2">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 placeholder-gray-700 text-black" />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-black font-medium mb-2">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your Email"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 placeholder-gray-700 text-black" />
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label for="message" class="block text-black font-medium mb-2">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Your Message"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 placeholder-gray-700 text-black"></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit"
+          class="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors">
+          Send Message
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+  <!-- --------------------end:contact section--------------------- -->
+
+
+
+  <!-- -----------------------start:footer------------------------------ -->
+
+  <!-- Footer Section -->
+  <footer class="bg-neutral-900 text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+
+      <!-- Logo / Name -->
+      <div class="text-xl font-bold">Athila</div>
+
+      <!-- Social Links -->
+      <div class="flex gap-4">
+        <a href="https://github.com/adhilah" target="_blank" rel="noopener noreferrer"
+          class="hover:text-gray-400 transition-colors">
+          <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub"
+            class="w-6 h-6">
+        </a>
+        <a href="https://www.instagram.com/aadhilahussainar/?next=%2F" target="_blank" rel="noopener noreferrer"
+          class="hover:text-gray-400 transition-colors">
+          <img src="./instagram.png" alt="Instagram" class="w-6 h-6">
+        </a>
+        <a href="https://www.linkedin.com/in/athilauv/" target="_blank" rel="noopener noreferrer"
+          class="hover:text-gray-400 transition-colors">
+          <img src="./linkedin-logo.png" alt="LinkedIn" class="w-6 h-6">
+        </a>
+      </div>
+
+      <!-- Contact / Email -->
+      <div class="text-sm text-gray-400">
+        <a href="mailto:your.email@example.com" class="hover:text-white transition-colors">athilauv@gmail.com</a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-gray-700 mt-6 pt-4 text-center text-gray-500 text-sm">
+      &copy; 2025 Athila. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- --------------------------end:footer section----------------------- -->
+
+  
+  <!------------------------------- Script------------------------------->
+ 
+  <script>
+    // -------------nav--------------
+ const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+    // -------------hero img--------------
+
+    function openPopup(src) {
+      document.getElementById('popupImage').src = src;
+      document.getElementById('imagePopup').classList.remove('hidden');
+    }
+    function closePopup() {
+      document.getElementById('imagePopup').classList.add('hidden');
+    }
+  
+    let currentIndex = 0;
+
+    const projectImage = document.getElementById('projectImage');
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      projectImage.src = images[currentIndex];
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      projectImage.src = images[currentIndex];
+    }
+  </script>
+    // -----------contac-------------------
+
+<!--  EmailJS  -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("PpNlXyE8dg7NTVbkL");
+
+  function sendMail(event) {
+    event.preventDefault(); 
+
+    // Get form values
+    const params = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      message: document.getElementById("message").value,
+    };
+
+    const serviceId = "service_her8jxg";    
+    const templateId = "template_nk5r5q4";  
+
+    // Send email via EmailJS
+    emailjs.send(serviceId, templateId, params)
+      .then(response => {
+        alert("Message sent successfully!");
+        // Clear form fields
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("message").value = "";
+      })
+      .catch(error => {
+        alert("Failed to send message. Please try again.");
+        console.error("EmailJS error:", error);
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", sendMail);
+  });
+</script>
+</body>
+</html>
